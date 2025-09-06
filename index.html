@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Puku 💖</title>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Slackey&family=Love+Ya+Like+A+Sister&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background: linear-gradient(to bottom, #ffd6eb, #ffeef8);
+      font-family: "Love Ya Like A Sister", cursive;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Moving clouds */
+    .cloud {
+      position: absolute;
+      top: 0;
+      width: 300px;
+      height: 150px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      filter: blur(10px);
+      animation: floatClouds 60s linear infinite alternate;
+    }
+    .cloud::before, .cloud::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+    }
+    .cloud::before { width: 200px; height: 200px; left: -100px; top: -50px; }
+    .cloud::after { width: 250px; height: 180px; left: 120px; top: -40px; }
+    .cloud:nth-child(1) { top: 20%; left: -200px; animation-duration: 80s; }
+    .cloud:nth-child(2) { top: 50%; left: -300px; animation-duration: 100s; }
+    .cloud:nth-child(3) { top: 70%; left: -150px; animation-duration: 120s; }
+
+    @keyframes floatClouds {
+      from { transform: translateX(-10%); }
+      to { transform: translateX(110%); }
+    }
+
+    h1 {
+      color: #ff4fa3;
+      margin: 20px 0 10px;
+      font-size: 2.8rem;
+      font-family: "Slackey", cursive;
+      z-index: 10;
+      text-shadow: 2px 2px #fff0f6;
+    }
+    p {
+      color: #ff7fb8;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      z-index: 10;
+    }
+
+    /* Button-as-meter */
+    #miss-btn {
+      position: relative;
+      padding: 15px 30px;
+      font-size: 1.5rem;
+      font-family: "Love Ya Like A Sister", cursive;
+      background: #ffe0ef;
+      color: #ff4fa3;
+      border: 2px solid #ff9fcd;
+      border-radius: 30px;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+      user-select: none;
+      transition: transform 0.2s ease;
+      z-index: 10;
+    }
+    #miss-btn:hover { transform: scale(1.05); }
+    #miss-btn:active { transform: scale(0.92); }
+
+    /* Fill inside button */
+    #btn-fill {
+      position: absolute;
+      top: 0; left: 0;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff7fb8, #ffb6d9);
+      z-index: -1;
+      transition: width 0.2s linear;
+    }
+
+    #cat-container {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+    #cat-container img {
+      width: 90%;
+      max-width: 350px;
+      border-radius: 20px;
+      margin-top: 20px;
+      box-shadow: 0px 6px 16px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: scale(0.9);
+      animation: fadeInPop 0.5s ease forwards;
+    }
+    @keyframes fadeInPop {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Falling Hearts */
+    .heart {
+      position: fixed;
+      top: -20px;
+      font-size: 28px;
+      animation: fall 4s linear forwards;
+      user-select: none;
+      pointer-events: none;
+      z-index: 5;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Popup */
+    #popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      background: #fff0f6;
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0px 6px 16px rgba(0,0,0,0.3);
+      display: none;
+      text-align: center;
+      font-size: 1.4rem;
+      color: #ff5fa2;
+      z-index: 20;
+      animation: popupShow 0.6s ease forwards;
+    }
+    @keyframes popupShow {
+      to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Clouds -->
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+
+  <h1>Hi Puku 💖</h1>
+  <p>I made this just for you 🐱💕</p>
+  
+  <button id="miss-btn" onclick="showCat()">
+    <div id="btn-fill"></div>
+    Click if you miss me!! 😽
+  </button>
+  
+  <div id="cat-container"></div>
+
+  <!-- Popup -->
+  <div id="popup">💌 Don't worry baby, he definitely must be sleeping or pooping! He’ll text you back ASAP!! 💌</div>
+
+  <!-- Background Music -->
+  <audio id="bg-music" src="music.mp3" loop></audio>
+  
+  <script>
+    const catImages = [
+      "cats/cat1.jpg","cats/cat2.jpg","cats/cat3.jpg","cats/cat4.jpg",
+      "cats/cat5.jpg","cats/cat6.jpg","cats/cat7.jpg","cats/cat8.jpg",
+      "cats/cat9.jpg","cats/cat10.jpg","cats/cat11.jpg","cats/cat12.jpg",
+      "cats/cat13.jpg","cats/cat14.jpg","cats/cat15.jpg","cats/cat16.jpg",
+      "cats/cat17.jpg","cats/cat18.jpg","cats/cat19.jpg","cats/cat20.jpg"
+    ];
+
+    const heartEmojis = ["❤️","🧡","💛","💚","💙","💜","🤍","🩷","🩵","🖤","🤎"];
+    
+    let meterValue = 0;
+    let meterDecayInterval;
+    let popupShown = false;
+    let musicStarted = false;
+
+    function showCat() {
+      // Pick random cat
+      const randomIndex = Math.floor(Math.random() * catImages.length);
+      const catContainer = document.getElementById("cat-container");
+      catContainer.innerHTML = `<img src="${catImages[randomIndex]}" alt="Cute Cat">`;
+
+      // Hearts shower
+      for (let i = 0; i < 8; i++) createHeart();
+
+      // Increase meter
+      meterValue = Math.min(meterValue + 1, 100);
+      updateMeter();
+
+      // Reset decay
+      if (meterDecayInterval) clearInterval(meterDecayInterval);
+      startMeterDecay();
+
+      // Full meter popup
+      if (meterValue >= 100 && !popupShown) {
+        popupShown = true;
+        showPopup();
+      }
+
+      // Start music on first click
+      if (!musicStarted) {
+        document.getElementById("bg-music").play().catch(()=>{});
+        musicStarted = true;
+      }
+    }
+    
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    function updateMeter() {
+      document.getElementById("btn-fill").style.width = meterValue + "%";
+    }
+
+    function startMeterDecay() {
+      meterDecayInterval = setInterval(() => {
+        if (meterValue > 0 && !popupShown) {
+          meterValue -= 0.05; // slow drain
+          updateMeter();
+        }
+      }, 100);
+    }
+
+    function showPopup() {
+      document.getElementById("popup").style.display = "block";
+      // restart on outside click
+      document.addEventListener("click", restartGame);
+    }
+
+    function restartGame(e) {
+      if (e.target.id === "miss-btn") return; // ignore button
+      popupShown = false;
+      meterValue = 0;
+      updateMeter();
+      document.getElementById("cat-container").innerHTML = "";
+      document.getElementById("popup").style.display = "none";
+      document.removeEventListener("click", restartGame);
+    }
+
+    startMeterDecay();
+  </script>
+</body>
+</html>
